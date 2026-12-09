@@ -107,12 +107,68 @@ var pavillons = [
     }
 ];
 
+
 // Ajouter les marqueurs sur la carte
 pavillons.forEach(function(pavillon) {
-    L.marker(pavillon.coordonnees)
+    pavillon.marqueur = L.marker(pavillon.coordonnees)
         .addTo(carte)
         .bindPopup(pavillon.nom);
 });
+
+// Créer la barre de recherche
+var recherche = document.createElement("div");
+
+recherche.style.cssText =
+    "padding:15px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;";
+
+recherche.innerHTML = `
+    <input id="recherche" list="listePavillons"
+        placeholder="Rechercher un pavillon..."
+        style="padding:12px;width:280px;max-width:90%;">
+    <datalist id="listePavillons"></datalist>
+    <button id="boutonRecherche"
+        style="padding:12px;cursor:pointer;">
+        Rechercher
+    </button>
+`;
+
+carte.getContainer().before(recherche);
+
+// Ajouter les suggestions
+pavillons.forEach(function(pavillon) {
+    var option = document.createElement("option");
+    option.value = pavillon.nom;
+    document.getElementById("listePavillons")
+        .appendChild(option);
+});
+
+// Rechercher un pavillon
+function rechercherPavillon() {
+    var texte = document.getElementById("recherche")
+        .value.toLowerCase().trim();
+
+    if (!texte) return;
+
+    var resultat = pavillons.find(function(pavillon) {
+        return pavillon.nom.toLowerCase().includes(texte);
+    });
+
+    if (resultat) {
+        carte.setView(resultat.coordonnees, 18);
+        resultat.marqueur.openPopup();
+    } else {
+        alert("Pavillon introuvable.");
+    }
+}
+
+document.getElementById("boutonRecherche")
+    .addEventListener("click", rechercherPavillon);
+
+document.getElementById("recherche")
+    .addEventListener("keydown", function(e) {
+        if (e.key === "Enter") rechercherPavillon();
+    });
+
 
 
     </script>

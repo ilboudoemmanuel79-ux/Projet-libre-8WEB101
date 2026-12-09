@@ -57,6 +57,13 @@ Une connexion Internet est nécessaire pour charger
 la carte. La précision de la géolocalisation dépend
 de l'appareil et des autorisations du navigateur.
 
+## Travail en équipe
+
+Le projet CampusFacile UQAC a été réalisé en collaboration par Ilboudo Charles Emmanuel et Nfanga Gaelle Brillantine.
+
+À la suite d'un problème technique rencontré avec l'ordinateur de Gaëlle, une grande partie du développement a été réalisée ensemble sur l'ordinateur d'Emmanuel. Cela explique pourquoi les commits effectués jusqu'à présent sont associés au compte GitHub d'Emmanuel.
+
+
 ### Conclusion
 
 CampusFacile UQAC facilite l'orientation des

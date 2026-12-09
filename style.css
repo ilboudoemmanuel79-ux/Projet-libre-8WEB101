@@ -1,0 +1,124 @@
+ body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        header {
+            background-color: #0066a1;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        #carte {
+            height: 450px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        footer {
+            padding: 15px;
+            background-color: #dddddd;
+        } 
+       /* Adaptation aux telephones */
+@media screen and (max-width: 600px) {
+
+    body {
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    #recherche,
+    #boutonRecherche,
+    div:has(> #boutonRecherche) > button {
+        width: 100% !important;
+        box-sizing: border-box;
+        margin: 5px 0;
+        font-size: 16px;
+    }
+
+    .leaflet-container {
+        width: 100%;
+        height: 60vh;
+    }
+} 
+    /* Design moderne de CampusFacile UQAC */
+
+body {
+    background-color: #f0f5fa;
+    color: #243447;
+}
+
+header {
+    background: linear-gradient(135deg, #003b70, #0066a1);
+    padding: 25px 15px;
+    box-shadow: 0 4px 10px #00000020;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+}
+
+#recherche {
+    border: 1px solid #bdc9d6;
+    border-radius: 10px;
+    max-width: 100% !important;
+}
+
+#boutonRecherche {
+    background-color: #0066a1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+div:has(> #boutonRecherche) > button {
+    border-radius: 10px !important;
+    font-weight: bold;
+}
+
+#carte {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000020;
+}
+
+footer {
+    background-color: #003b70;
+    color: white;
+}
+
+@media screen and (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    #carte {
+        height: 60vh;
+    }
+}

@@ -44,10 +44,12 @@ repérer facilement sur le campus de l'UQAC.
 4. Cliquer sur Ma position pour se localiser.
 5. Autoriser la localisation dans le navigateur.
 
-### Structure actuelle du projet
+## Structure actuelle du projet
 
-- index.html : structure, design et programmation.
-- README.md : documentation du projet.
+- `index.html` : structure de la page Web.
+- `style.css` : mise en forme et design du site.
+- `script.js` : fonctionnalités et interactions JavaScript.
+- `README.md` : présentation et documentation du projet.
 
 ### Limitations
 

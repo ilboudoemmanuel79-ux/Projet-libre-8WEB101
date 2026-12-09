@@ -78,11 +78,43 @@
             attribution: '&copy; OpenStreetMap'
         }).addTo(carte);
 
-        // Ajouter un marqueur sur le campus
-        var marqueur = L.marker([48.420, -71.052]).addTo(carte);
+        
+// Liste des pavillons de l'UQAC
+var pavillons = [
+    {
+        nom: "Pavillon sportif",
+        coordonnees: [48.419410, -71.050300]
+    },
+    {
+        nom: "Pavillon Alphonse-Desjardins",
+        coordonnees: [48.419919, -71.050954]
+    },
+    {
+        nom: "Pavillon principal",
+        coordonnees: [48.420347, -71.052601]
+    },
+    {
+        nom: "Pavillon des Arts",
+        coordonnees: [48.419382, -71.052661]
+    },
+    {
+        nom: "Pavillon de la culture des peuples autochtones Rio Tinto",
+        coordonnees: [48.420297, -71.051502]
+    },
+    {
+        nom: "Pavillon de recherche sur le givrage",
+        coordonnees: [48.419414, -71.053449]
+    }
+];
 
-        // Afficher une information au clic
-        marqueur.bindPopup("Bienvenue sur le campus de l'UQAC !");
+// Ajouter les marqueurs sur la carte
+pavillons.forEach(function(pavillon) {
+    L.marker(pavillon.coordonnees)
+        .addTo(carte)
+        .bindPopup(pavillon.nom);
+});
+
+
     </script>
 
 </body>

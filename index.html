@@ -170,6 +170,57 @@ document.getElementById("recherche")
     });
 
 
+// Ajouter le bouton de geolocalisation
+var boutonGPS = document.createElement("button");
+
+boutonGPS.textContent = "📍 Ma position";
+boutonGPS.style.cssText =
+    "padding:12px;background:#007bff;color:white;border:none;border-radius:6px;cursor:pointer;";
+
+document.getElementById("boutonRecherche")
+    .parentElement.appendChild(boutonGPS);
+
+var marqueurGPS = null;
+
+// Localiser l'utilisateur
+boutonGPS.addEventListener("click", function() {
+
+    if (!navigator.geolocation) {
+        alert("Geolocalisation non disponible.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            var latitude = position.coords.latitude;
+            var longitude = position.coords.longitude;
+
+            if (marqueurGPS) {
+                carte.removeLayer(marqueurGPS);
+            }
+
+            marqueurGPS = L.circleMarker(
+                [latitude, longitude],
+                {
+                    radius: 10,
+                    color: "white",
+                    fillColor: "#007bff",
+                    fillOpacity: 1,
+                    weight: 3
+                }
+            ).addTo(carte);
+
+            marqueurGPS.bindPopup("Vous êtes ici");
+            carte.setView([latitude, longitude], 17);
+            marqueurGPS.openPopup();
+        },
+        function() {
+            alert("Impossible de vous localiser. Vérifiez les autorisations.");
+        },
+        { enableHighAccuracy: true, timeout: 15000 }
+    );
+});
+
 
     </script>
 

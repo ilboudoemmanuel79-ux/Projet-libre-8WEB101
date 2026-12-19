@@ -1,6 +1,21 @@
  // Afficher la carte du campus
-        var carte = L.map('carte').setView([48.420, -71.052], 16);
+        // Définir les limites du campus
+var limitesCampus = L.latLngBounds(
+    [48.413, -71.061],
+    [48.426, -71.043]
+);
 
+// Afficher la carte du campus
+var carte = L.map('carte', {
+    minZoom: 16,
+    maxZoom: 19,
+    maxBounds: limitesCampus,
+    maxBoundsViscosity: 1.0
+}).setView([48.4195, -71.0515], 17);
+
+carte.setMinZoom(Math.max(
+    16, carte.getBoundsZoom(limitesCampus, true)
+));
         // Ajouter le fond de carte
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap'
@@ -8,6 +23,7 @@
 
         
 // Liste des pavillons de l'UQAC
+
 var pavillons = [
     {
         nom: "Pavillon sportif",
@@ -32,8 +48,80 @@ var pavillons = [
     {
         nom: "Pavillon de recherche sur le givrage",
         coordonnees: [48.419414, -71.053449]
+    },
+    {
+        nom: "Résidences étudiantes Val-Lomberette",
+        coordonnees: [48.42133, -71.05215]
+    },
+    {
+        nom: "Pavillon de recherche forestière",
+        coordonnees: [48.41899, -71.04895]
+    },
+    {
+        nom: "Aréna Groupe Riverin",
+        coordonnees: [48.41842, -71.05016]
+    },
+    {
+        nom: "Terrain synthétique de l'UQAC",
+        coordonnees: [48.41808, -71.04938]
+    },
+    {
+        nom: "Pavillon Promotion Saguenay",
+        coordonnees: [48.41766, -71.05220]
+    },
+    {
+        nom: "Pavillon Rio Tinto - Laboratoire CURAL",
+        coordonnees: [48.41798, -71.05265]
+    },
+    {
+        nom: "Pavillon Parc technologique",
+        coordonnees: [48.41747, -71.05318]
+    },
+    {
+        nom: "Centre des technologies de l'aluminium",
+        coordonnees: [48.41843, -71.05349]
     }
 ];
+
+pavillons.push(
+    {
+        nom: "L'Escale - Café-dépanneur",
+        coordonnees: [48.42034, -71.05331]
+    },
+    {
+        nom: "STS - Station UQAC",
+        coordonnees: [48.42025, -71.05393]
+    },
+    {
+        nom: "Entrepôt de l'entretien",
+        coordonnees: [48.42074, -71.05125]
+    },
+    {
+        nom: "Résidences Val-Lomberette - Bâtiment 2",
+        coordonnees: [48.42182, -71.05144]
+    },
+    {
+        nom: "Résidences Val-Lomberette - Bâtiment 3",
+        coordonnees: [48.42149, -71.05111]
+    },
+    {
+        nom: "Pavillon des sciences de la santé",
+        coordonnees: [48.42151, -71.05283]
+    },
+    {
+        nom: "Stationnement UQAC - P1",
+        coordonnees: [48.4195, -71.0516]
+    },
+    {
+        nom: "Stationnement UQAC - P3",
+        coordonnees: [48.4214, -71.0491]
+    },
+    {
+        nom: "Stationnement UQAC - P9",
+        coordonnees: [48.4199, -71.0548]
+    }
+);
+
 
 
 // Ajouter les marqueurs sur la carte
